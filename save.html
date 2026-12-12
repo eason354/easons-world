@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>保存离线版 · Eason’s World</title>
+<link rel="icon" href="assets/000.png"><link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100svh;display:grid;place-items:center;background:#d7edff url(assets/sea.png) center / cover fixed;padding:24px;color:var(--ink)}
+main{background:#fffdf6;width:min(520px,100%);padding:clamp(22px,5vw,38px);box-shadow:0 0 0 4px var(--night),0 0 0 8px #fff2cb,7px 12px 0 5px var(--night)}
+.brand{display:flex;align-items:center;gap:12px;font:16px/1.4 var(--pix);margin-bottom:24px}
+.brand img{width:52px;image-rendering:pixelated}
+h1{font:bold clamp(26px,5vw,36px)/1.25 Space,sans-serif;margin:0 0 14px}
+p{font-size:16px;line-height:1.8}
+#info{margin-top:12px;color:#35496a;font-size:15px}
+#save,#download{width:100%;font-size:17px;margin:26px 0 16px;padding:15px 6px}
+[hidden]{display:none!important}
+progress{display:block;width:100%;height:12px;accent-color:#3a6893;margin-bottom:10px}
+button:disabled{cursor:wait}
+#back{display:inline-block;margin-top:18px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+</style></head>
+<body><main>
+<div class="brand"><img src="assets/000.png" alt="">EASON’S WORLD</div>
+<h1>保存离线版</h1>
+<p>把李森的作品集保存为一个 HTML 文件。照片、图表、音乐和视频都在里面，断网后也可以用浏览器打开。</p>
+<p id="info">约 114 MB，建议在电脑上保存。作品集中的外部链接仍需联网访问。</p>
+<button class="edge yellow" id="save">生成离线网页</button>
+<a class="edge yellow" id="download" download="Easons_World_Standalone.html" hidden>下载 HTML 文件</a>
+<progress id="bar" hidden></progress>
+<p id="status" role="status"></p>
+<a href="./" id="back">← 直接浏览作品集</a>
+</main><script src="video-source.js"></script><script src="save.js"></script></body></html>
