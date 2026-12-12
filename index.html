@@ -2,7 +2,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Sen Li (Eason), a marketing undergraduate in Beijing. Explore my room, AI research, communications, publishing and visual work.">
 <link rel="icon" href="assets/000.png"><link rel="preload" as="image" href="assets/004.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="editorial.css"></head>
-<body><main>
+<body><audio id="bg" src="assets/room.mp3" autoplay loop preload="auto"></audio>
+<script>
+{
+ const track=document.getElementById('bg')
+ track.volume=.18
+ if(document.hidden)track.autoplay=false
+ else track.play().catch(()=>{})
+}
+</script>
+<main>
 <section id="room" aria-label="Eason’s room · 互动房间">
 <div id="stage"><img class="scene" src="assets/004.png" alt="" fetchpriority="high">
 <div class="glow"></div><div id="motes" aria-hidden="true"></div><div id="tags"></div>
@@ -27,6 +36,6 @@
 </main>
 <footer id="contact"><div class="page"><h2 data-zh="联系我">Get in touch</h2><button class="edge address" data-copy="easonlee0117@163.com">easonlee0117@163.com <b data-zh="复制">Copy</b></button><button class="paw" data-open="contact"><img src="assets/005.png" alt=""><span data-zh="更多联系方式">More contacts</span></button><a class="edge footRoom" href="#room"><img src="assets/000.png" alt=""><span data-zh="回到房间">My room</span></a></div></footer>
 <a href="#room" class="edge home" aria-label="My room · 回到房间"><img src="assets/000.png" alt=""><span data-zh="回到房间">My room</span></a>
-<dialog id="panel"></dialog><dialog id="viewer"></dialog><audio id="bg" src="assets/room.mp3" loop preload="none"></audio>
-<script src="data.js"></script><script src="editorial.js"></script><script src="editions.js"></script><script src="video-source.js"></script><script src="app.js"></script>
+<dialog id="panel"></dialog><dialog id="viewer"></dialog>
+<script src="data.js"></script><script src="editorial.js"></script><script src="editions.js"></script><script src="video-source.js"></script><script src="app.js?v=music1"></script>
 </body></html>

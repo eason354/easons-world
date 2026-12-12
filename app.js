@@ -24,9 +24,18 @@ function music(){
 }
 function play(){if(wantsSound&&!document.hidden&&!$('video')&&bg.paused)bg.play().catch(music)}
 bg.onplay=bg.onpause=music
-$('#music').onclick=()=>{wantsSound=bg.paused;if(wantsSound)play();else bg.pause()}
-for(const t of ['click','keydown'])document.addEventListener(t,e=>{if(!e.target.closest('#music'))play()})
+$('#music').onclick=()=>{wantsSound=bg.paused;bg.autoplay=wantsSound;if(wantsSound)play();else bg.pause()}
+// Audible autoplay can be declined. Retry only while the listener wants music.
+function startOnGesture(e){
+ if(e.target.closest?.('#music,video,[data-view="w07"],[data-view="w57"]'))return
+ if(e.type==='pointerdown'&&e.pointerType!=='mouse')return
+ play()
+}
+for(const type of ['pointerdown','pointerup','touchend','click','keydown']){
+ document.addEventListener(type,startOnGesture,{capture:true,passive:true})
+}
 document.addEventListener('visibilitychange',()=>document.hidden?bg.pause():play())
+addEventListener('pageshow',play)
 function speech(){$('#speech').innerHTML=tr(...catLines[step]).replace('|','<br>')}
 function icon(id){
  if(id==='profile')return '<img alt="" src="assets/000.png">'
